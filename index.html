@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blossom Gift Gallery | Sector 141 Noida</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --p: #ff2a6d; --bg: #fffafb; --dark: #222; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--bg); scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 22px; font-weight: 800; color: var(--p); }
+        .nav-links { display: flex; gap: 20px; }
+        .nav-links a { text-decoration: none; color: #555; font-weight: 500; font-size: 14px; }
+        .cart-icon { cursor: pointer; position: relative; color: var(--p); font-size: 20px; }
+        #cart-count { position: absolute; top: -10px; right: -10px; background: black; color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%; }
+
+        /* Automatic Slider Banner */
+        .slider-container { width: 100%; height: 70vh; overflow: hidden; position: relative; }
+        .slides { display: flex; width: 300%; height: 100%; transition: 0.8s ease-in-out; }
+        .slide { width: 100%; height: 100%; position: relative; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        .slide-content { position: absolute; inset: 0; background: rgba(0,0,0,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 20px; }
+        .slide-content h1 { font-size: 3.5rem; margin: 0; }
+        .slide-content p { font-size: 1.2rem; margin: 15px 0; }
+
+        /* Section Styling */
+        section { padding: 80px 5%; }
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 2.5rem; color: var(--dark); }
+
+        /* Shop Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 20px; padding: 20px; border: 1px solid #eee; text-align: center; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 230px; object-fit: cover; border-radius: 15px; }
+        
+        /* Two Buttons Style */
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-add { background: #555; color: white; border: none; padding: 12px; border-radius: 10px; flex: 1; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+        .btn-buy { background: var(--p); color: white; border: none; padding: 12px; border-radius: 10px; flex: 1; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+
+        /* Sidebar Cart */
+        #cart-panel { position: fixed; right: -450px; top: 0; width: 380px; height: 100%; background: white; box-shadow: -5px 0 30px rgba(0,0,0,0.3); transition: 0.4s; z-index: 2000; padding: 30px; display: flex; flex-direction: column; }
+        .cart-open { right: 0 !important; }
+        .cart-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eee; font-weight: 500; }
+        .btn-checkout { background: #25d366; color: white; width: 100%; padding: 18px; border: none; border-radius: 12px; font-size: 1.2rem; cursor: pointer; font-weight: bold; margin-top: 20px; }
+
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 15px; }
+
+        footer { background: #111; color: #888; text-align: center; padding: 40px; margin-top: 50px; }
+        
+        @media (max-width: 768px) { 
+            .nav-links { display: none; } 
+            #cart-panel { width: 100%; right: -100%; }
+            .slide-content h1 { font-size: 2.2rem; }
+            .slider-container { height: 50vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BLOSSOM GIFTS</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </nav>
+
+    <div class="slider-container" id="home">
+        <div class="slides" id="slides">
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=1200" alt="Slide 1">
+                <div class="slide-content">
+                    <h1>Blossom Gift Gallery</h1>
+                    <p>Premium Gifts for Every Occasion in Sector 141, Noida</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1200" alt="Slide 2">
+                <div class="slide-content">
+                    <h1>Personalized Magic</h1>
+                    <p>Mugs, Cushions & Frames Customized for You</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQug2cOFMn7qiQrlaNUGSfB7QJ8Bnj_D5mJyQ&s" alt="Slide 3">
+                <div class="slide-content">
+                    <h1>Celebrate Love</h1>
+                    <p>Find the Perfect Gift for Your Loved Ones</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="shop">
+        <h2 class="section-title">Hamari Best Categories</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400" alt="Mug">
+                <h3>Personalized Mug</h3>
+                <p>₹350</p>
+                <div class="btn-group">
+                    <button class="btn-add" onclick="addToCart('Personalized Mug', 350)">Add to Cart</button>
+                    <button class="btn-buy" onclick="buyNow('Personalized Mug', 350)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=400" alt="Hamper">
+                <h3>Birthday Hamper</h3>
+                <p>₹1500</p>
+                <div class="btn-group">
+                    <button class="btn-add" onclick="addToCart('Birthday Hamper', 1500)">Add to Cart</button>
+                    <button class="btn-buy" onclick="buyNow('Birthday Hamper', 1500)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="data:image/jpeg;base64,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" alt="Teddy">
+                <h3>XL Soft Teddy</h3>
+                <p>₹899</p>
+                <div class="btn-group">
+                    <button class="btn-add" onclick="addToCart('XL Soft Teddy', 899)">Add to Cart</button>
+                    <button class="btn-buy" onclick="buyNow('XL Soft Teddy', 899)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://ashlos.com/cdn/shop/products/71ra6NneL6L._AC_SL1500.jpg?v=1671198477&width=600" alt="Decor">
+                <h3>Home Decor Item</h3>
+                <p>₹550</p>
+                <div class="btn-group">
+                    <button class="btn-add" onclick="addToCart('Home Decor Item', 550)">Add to Cart</button>
+                    <button class="btn-buy" onclick="buyNow('Home Decor Item', 550)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="background: white;">
+        <h2 class="section-title">Our Store Gallery</h2>
+        <div class="gallery-grid">
+            <img src="https://lh3.googleusercontent.com/p/AF1QipO9a_V49wIzXXvX1-kOwdqyi8k4MKsCPbZAxzu7=s680-w680-h510-rw" alt="Store 1">
+            <img src="https://lh3.googleusercontent.com/p/AF1QipM-3ry_nj1x-NfBusClnoBFDw5FaYD2rPZ11Q_Z=s680-w680-h510-rw" alt="Store 2">
+            <img src="https://lh3.googleusercontent.com/p/AF1QipNK8wus067kOBS60wq3MbWOULUTyyttypYBBiK8=s680-w680-h510-rw" alt="Store 3">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Blossom</h2>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; line-height: 2;">
+            <p>Welcome to Blossom Gift Gallery! Located in the heart of Sector 141, Noida, we specialize in making your moments magical. From customized photo gifts to premium home decor, we have everything to make your loved ones smile.</p>
+        </div>
+    </section>
+
+    <section id="contact" style="background: #fdf2f5;">
+        <h2 class="section-title">Get In Touch</h2>
+        <div style="text-align: center; font-size: 1.2rem;">
+            <p><i class="fas fa-map-marker-alt" style="color:var(--p)"></i> Sector 141, Noida, Uttar Pradesh</p>
+            <p><i class="fas fa-phone" style="color:var(--p)"></i> +91 85952 60307</p>
+            <p><i class="fab fa-whatsapp" style="color:#25d366"></i> 24/7 WhatsApp Support Available</p>
+        </div>
+    </section>
+
+    <div id="cart-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2>Your Shopping Bag</h2>
+            <i class="fas fa-times" onclick="toggleCart()" style="cursor:pointer; font-size: 24px;"></i>
+        </div>
+        <div id="cart-list" style="flex-grow:1; overflow-y:auto; margin-top:20px;"></div>
+        <div style="border-top: 2px solid #eee; padding-top:20px;">
+            <div style="display:flex; justify-content:space-between; font-size:1.5rem; font-weight:bold; margin-bottom:10px;">
+                <span>Total:</span>
+                <span>₹<span id="cart-total">0</span></span>
+            </div>
+            <button class="btn-checkout" onclick="startPayment()">Confirm & Pay Now</button>
+        </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        let cart = [];
+        let total = 0;
+        let slideIndex = 0;
+
+        // Auto Slider Logic
+        function moveSlider() {
+            slideIndex++;
+            if (slideIndex > 2) slideIndex = 0;
+            document.getElementById('slides').style.transform = `translateX(-${slideIndex * 33.33}%)`;
+        }
+        setInterval(moveSlider, 4000);
+
+        function toggleCart() { document.getElementById('cart-panel').classList.toggle('cart-open'); }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateUI();
+            alert(name + " added to cart!");
+        }
+
+        // Buy Now Logic (Direct Payment)
+        function buyNow(name, price) {
+            startPayment(price, `Direct Buy: ${name}`);
+        }
+
+        function updateUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-total').innerText = total;
+            let list = document.getElementById('cart-list');
+            list.innerHTML = "";
+            cart.forEach((item, index) => {
+                list.innerHTML += `<div class="cart-item"><span>${item.name}</span><span>₹${item.price}</span></div>`;
+            });
+        }
+
+        function startPayment(amt = total, desc = "Payment for Gift Items") {
+            let finalAmount = amt;
+            if(finalAmount <= 0) return alert("Bhai, pehle kuch select toh karo!");
+            
+            var options = {
+                "key": "rzp_test_SFYp1QSnJfTxY3",
+                "amount": finalAmount * 100, 
+                "currency": "INR",
+                "name": "Blossom Gift Gallery",
+                "description": desc,
+                "image": "https://cdn-icons-png.flaticon.com/512/1170/1170577.png",
+                "handler": function (response){
+                    alert("Shabash! Payment Success. ID: " + response.razorpay_payment_id);
+                    cart = []; total = 0; updateUI(); 
+                    if(document.getElementById('cart-panel').classList.contains('cart-open')) toggleCart();
+                },
+                "prefill": { "contact": "8595260307" },
+                "theme": { "color": "#ff2a6d" }
+            };
+            var rzp = new Razorpay(options);
+            rzp.open();
+        }
+    </script>
+</body>
+</html>
